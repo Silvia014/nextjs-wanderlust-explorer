@@ -97,4 +97,8 @@ reference for the visual motif:
 
 - No external state library — all state is native `useState`/`useContext`.
 - No `localStorage` — favorites are session-only, as specified.
+<<<<<<< HEAD
 - Images are placeholder URLs (`picsum.photos`) rather than real photography.
+=======
+- Images are placeholder URLs (`picsum.photos`) rather than real photography.
+>>>>>>> accd86c9a9bfcdbe1fdec1fc56995f66c66cecdf
