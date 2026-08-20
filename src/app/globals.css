@@ -1,0 +1,112 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------------
+   Wanderlust Explorer — design tokens
+   Direction: vintage air-travel documents. Voyage navy + airmail cream,
+   brass gold and stamp rust as accents, pine green for nature/success.
+   Signature motif: the diagonal red/blue "airmail" stripe, used as a
+   card/section edge treatment instead of a plain border.
+--------------------------------------------------------------------- */
+:root {
+  --color-ink: #16233a;       /* voyage navy — text, nav, hero */
+  --color-ink-soft: #3b4a63;  /* muted navy for secondary text */
+  --color-paper: #f7f2e4;     /* airmail cream — page background */
+  --color-paper-raised: #fffdf7; /* card surface, lighter than page */
+  --color-gold: #c6a15b;      /* brass — CTAs, ratings, price tags */
+  --color-gold-deep: #9c7c3d;
+  --color-rust: #c1502e;      /* stamp red — favorites, category accent */
+  --color-pine: #33513c;      /* pine green — nature tag, links */
+  --color-line: #dcd2b8;      /* hairline on paper */
+}
+
+@theme inline {
+  --color-ink: var(--color-ink);
+  --color-ink-soft: var(--color-ink-soft);
+  --color-paper: var(--color-paper);
+  --color-paper-raised: var(--color-paper-raised);
+  --color-gold: var(--color-gold);
+  --color-gold-deep: var(--color-gold-deep);
+  --color-rust: var(--color-rust);
+  --color-pine: var(--color-pine);
+  --color-line: var(--color-line);
+  /* Display: a characterful serif for headlines, set with restraint.
+     Body: a clean humanist sans for reading.
+     Mono: a utility face for prices, IDs, and boarding-pass style data. */
+  --font-display: Georgia, "Iowan Old Style", "Palatino Linotype", "URW Palladio", P052, serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+/* Airmail stripe — the recurring signature edge treatment */
+.airmail-edge {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    var(--color-rust) 0px,
+    var(--color-rust) 10px,
+    var(--color-paper-raised) 10px,
+    var(--color-paper-raised) 20px,
+    var(--color-ink) 20px,
+    var(--color-ink) 30px,
+    var(--color-paper-raised) 30px,
+    var(--color-paper-raised) 40px
+  );
+}
+
+/* Perforated / ticket-stub tear line between a card's image and its body */
+.tear-line {
+  position: relative;
+  border-top: 1.5px dashed var(--color-line);
+}
+.tear-line::before,
+.tear-line::after {
+  content: "";
+  position: absolute;
+  top: -8px;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: var(--color-paper);
+}
+.tear-line::before {
+  left: -8px;
+}
+.tear-line::after {
+  right: -8px;
+}
+
+/* Rubber-stamp category badge */
+.stamp {
+  transform: rotate(-6deg);
+  border: 2px solid currentColor;
+  border-radius: 9999px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-gold-deep);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
